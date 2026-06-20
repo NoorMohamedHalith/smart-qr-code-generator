@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <!-- ═══════════════════════════════════════════════
+       Smart QR Code Generator v2.1
+       Author : Noor Mohamed Halith R
+       Email  : kalithkalith606@gmail.com
+       ═══════════════════════════════════════════════ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ── SEO Meta Tags ── -->
+  <title>Smart QR Code Generator | Noor Mohamed Halith R</title>
+  <meta name="description"
+        content="Generate QR codes instantly from URLs, text, emails, phone numbers, and WiFi credentials. Free, fast, and fully client-side Smart QR Code Generator." />
+  <meta name="keywords"
+        content="QR code generator, free QR code, URL to QR, WiFi QR, text QR, download QR PNG, smart QR generator" />
+  <meta name="author"  content="Noor Mohamed Halith R" />
+  <meta name="robots"  content="index, follow" />
+  <meta name="theme-color" content="#6366f1" />
+
+  <!-- ── Open Graph ── -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="Smart QR Code Generator" />
+  <meta property="og:description" content="Instantly generate, download, and share QR codes — all in your browser." />
+  <meta property="og:url"         content="https://digitalheroesco.com" />
+
+  <!-- ── Favicon (inline SVG — no external file needed) ── -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%236366f1'/%3E%3Crect x='12' y='12' width='32' height='32' rx='4' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Crect x='56' y='12' width='32' height='32' rx='4' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Crect x='12' y='56' width='32' height='32' rx='4' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Crect x='20' y='20' width='16' height='16' rx='2' fill='%23fff'/%3E%3Crect x='64' y='20' width='16' height='16' rx='2' fill='%23fff'/%3E%3Crect x='20' y='64' width='16' height='16' rx='2' fill='%23fff'/%3E%3Crect x='56' y='56' width='10' height='10' rx='2' fill='%23fff'/%3E%3Crect x='70' y='56' width='18' height='10' rx='2' fill='%23fff'/%3E%3Crect x='56' y='70' width='18' height='10' rx='2' fill='%23fff'/%3E%3Crect x='78' y='70' width='10' height='18' rx='2' fill='%23fff'/%3E%3C/svg%3E" />
+
+  <!-- ── Preload critical font weight ── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+
+  <!-- ── Font Awesome 6 ── -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- ── Stylesheet ── -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════
+       TOAST CONTAINER
+       aria-atomic="true" → each toast read as one unit by screen readers
+  ══════════════════════════════════════════ -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ══════════════════════════════════════════
+       THEME TOGGLE
+  ══════════════════════════════════════════ -->
+  <!-- FIX H1: type="button" on all non-submit buttons -->
+  <!-- FIX A7: aria-pressed conveys toggle state -->
+  <button id="theme-toggle" type="button" class="theme-toggle"
+          title="Toggle theme" aria-label="Toggle dark/light mode" aria-pressed="false">
+    <!-- FIX A9: decorative icons get aria-hidden -->
+    <i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i>
+    <span id="theme-label">Light Mode</span>
+  </button>
+
+  <!-- ══════════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════════ -->
+  <!-- FIX H3: role="main" is redundant on <main> -->
+  <main class="main-wrapper">
+
+    <!-- ── HERO ── -->
+    <!-- FIX H2: removed redundant aria-label from inner <header> -->
+    <header class="hero">
+      <div class="hero-badge" aria-hidden="true">
+        <i class="fa-solid fa-qrcode" aria-hidden="true"></i>
+      </div>
+      <h1 class="hero-title">Smart QR Code Generator</h1>
+      <p class="hero-subtitle">
+        Create QR codes from URLs, emails, phone numbers, WiFi credentials
+        or any custom text — instantly in your browser.
+      </p>
+    </header>
+
+    <!-- ── MAIN GLASS CARD ── -->
+    <section class="glass-card" aria-label="QR Code Generator">
+
+      <!-- ── INPUT AREA ── -->
+      <div class="field-group">
+        <label for="qr-input" class="field-label">
+          <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
+          Enter your text or URL
+        </label>
+
+        <div class="textarea-wrap">
+          <textarea
+            id="qr-input"
+            class="qr-textarea"
+            rows="4"
+            maxlength="2000"
+            placeholder="https://digitalheroesco.com  ·  +91 98765 43210  ·  WIFI:T:WPA;S:MyNet;P:pass;;"
+            aria-describedby="char-count error-inline"
+            spellcheck="false"
+            autocomplete="off"
+          ></textarea>
+
+          <!-- FIX H1 + A5: type="button" on icon button -->
+          <button id="copy-text-btn" type="button" class="textarea-icon-btn"
+                  title="Copy text" aria-label="Copy input text">
+            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Meta row: error + char counter -->
+        <!-- FIX A3: removed redundant aria-live from role="alert" element -->
+        <div class="field-meta">
+          <span id="error-inline" class="inline-error" role="alert"></span>
+          <span id="char-count" class="char-count" aria-live="polite">0 / 2000</span>
+        </div>
+      </div>
+
+      <!-- ── SIZE SELECTOR ── -->
+      <div class="size-selector" role="group" aria-labelledby="size-label-text">
+        <span class="size-label" id="size-label-text">
+          <i class="fa-solid fa-expand" aria-hidden="true"></i> Size
+        </span>
+        <div class="size-pills">
+          <!-- FIX H1: type="button" on all pills -->
+          <button type="button" class="size-pill" data-size="200"
+                  aria-pressed="false" title="200 × 200 px">Small</button>
+          <button type="button" class="size-pill active" data-size="300"
+                  aria-pressed="true" title="300 × 300 px">Medium</button>
+          <button type="button" class="size-pill" data-size="400"
+                  aria-pressed="false" title="400 × 400 px">Large</button>
+        </div>
+      </div>
+
+      <!-- ── PRIMARY ACTION BUTTONS ── -->
+      <div class="action-row">
+        <button id="generate-btn" type="button" class="btn btn-primary">
+          <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          Generate QR
+        </button>
+        <button id="reset-btn" type="button" class="btn btn-ghost">
+          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+          Reset
+        </button>
+      </div>
+
+      <!-- ── LOADING SPINNER ── -->
+      <div id="spinner" class="spinner-wrap hidden" aria-label="Generating QR code" role="status">
+        <div class="spinner"></div>
+        <span class="spinner-text">Generating…</span>
+      </div>
+
+      <!-- ── QR RESULT ──
+           FIX A10: aria-live="polite" so screen readers announce when QR appears -->
+      <div id="qr-result" class="qr-result hidden" aria-label="Generated QR Code" aria-live="polite">
+        <div class="qr-canvas-wrap">
+          <div id="qr-container"></div>
+          <!-- Decorative corner accents -->
+          <div class="qr-corner qr-corner--tl" aria-hidden="true"></div>
+          <div class="qr-corner qr-corner--tr" aria-hidden="true"></div>
+          <div class="qr-corner qr-corner--bl" aria-hidden="true"></div>
+          <div class="qr-corner qr-corner--br" aria-hidden="true"></div>
+        </div>
+
+        <p class="qr-hint">
+          <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+          Scan with your phone camera
+        </p>
+
+        <!-- Secondary action buttons -->
+        <div class="qr-actions">
+          <button id="download-btn" type="button" class="btn btn-success">
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            Download PNG
+          </button>
+          <button id="copy-image-btn" type="button" class="btn btn-secondary">
+            <i class="fa-regular fa-image" aria-hidden="true"></i>
+            Copy Image
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── HISTORY SECTION ── -->
+    <section id="history-section" class="history-section hidden"
+             aria-label="Recent QR code history">
+      <div class="history-header">
+        <h2 class="section-title">
+          <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+          Recent History
+        </h2>
+        <button id="clear-history-btn" type="button" class="btn-link"
+                aria-label="Clear all history">
+          <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Clear All
+        </button>
+      </div>
+      <!-- FIX H5: role="list" is redundant on <ul> -->
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+
+    <!-- ── TIPS / WHAT CAN YOU ENCODE ── -->
+    <section class="tips-section" aria-label="What you can encode">
+      <h2 class="section-title centered">
+        <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+        What can you encode?
+      </h2>
+      <div class="tips-grid">
+
+        <div class="tip-card"
+             role="button"
+             tabindex="0"
+             data-template="https://digitalheroesco.com"
+             data-label="Website / URL"
+             aria-label="Try a Website URL example">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-globe"></i></span>
+          <p>Websites &amp; URLs</p>
+          <span class="tip-card__try" aria-hidden="true">Try it <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+
+        <div class="tip-card"
+             role="button"
+             tabindex="0"
+             data-template="mailto:kalithkalith606@gmail.com"
+             data-label="Email Address"
+             aria-label="Try an Email Address example">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+          <p>Email Addresses</p>
+          <span class="tip-card__try" aria-hidden="true">Try it <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+
+        <div class="tip-card"
+             role="button"
+             tabindex="0"
+             data-template="tel:+918765432100"
+             data-label="Phone Number"
+             aria-label="Try a Phone Number example">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+          <p>Phone Numbers</p>
+          <span class="tip-card__try" aria-hidden="true">Try it <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+
+        <div class="tip-card"
+             role="button"
+             tabindex="0"
+             data-template="WIFI:T:WPA;S:MyHomeWiFi;P:Password123;;"
+             data-label="WiFi Credentials"
+             aria-label="Try a WiFi Credentials example">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-wifi"></i></span>
+          <p>WiFi Credentials</p>
+          <span class="tip-card__try" aria-hidden="true">Try it <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+
+        <div class="tip-card"
+             role="button"
+             tabindex="0"
+             data-template="Hello from Noor Mohamed Halith R"
+             data-label="Custom Text"
+             aria-label="Try a Custom Text example">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-comment-dots"></i></span>
+          <p>Custom Text</p>
+          <span class="tip-card__try" aria-hidden="true">Try it <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+
+        <div class="tip-card"
+             role="button"
+             tabindex="0"
+             data-template="geo:11.9416,79.8083"
+             data-label="GPS Coordinates"
+             aria-label="Try a GPS Coordinates example">
+          <span class="tip-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+          <p>GPS Coordinates</p>
+          <span class="tip-card__try" aria-hidden="true">Try it <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <!-- FIX H4: role="contentinfo" redundant on top-level <footer> -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <div class="footer-dev">
+        <div class="footer-avatar" aria-hidden="true">
+          <i class="fa-solid fa-code" aria-hidden="true"></i>
+        </div>
+        <div class="footer-dev-text">
+          <p class="footer-dev-name">
+            Developed by <strong>Noor Mohamed Halith R</strong>
+          </p>
+
+          <!-- Email contact row: clean link + copy icon -->
+          <!-- href uses mailto: scheme (browser standard) but NO "mailto:" text is rendered -->
+          <div class="footer-email-row">
+            <a
+              id="footer-email-link"
+              href="mailto:kalithkalith606@gmail.com?subject=Smart%20QR%20Code%20Generator%20Inquiry"
+              class="footer-email"
+              aria-label="Send an email to kalithkalith606 at gmail dot com"
+            >
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <span class="footer-email-text">kalithkalith606@gmail.com</span>
+            </a>
+
+            <!-- Copy email address to clipboard -->
+            <button
+              id="copy-email-btn"
+              type="button"
+              class="copy-email-btn"
+              aria-label="Copy email address to clipboard"
+              title="Copy email address"
+            >
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Digital Heroes CTA Button -->
+      <a
+        id="digital-heroes-btn"
+        href="https://digitalheroesco.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-heroes"
+        aria-label="Visit Digital Heroes Co. (opens in new tab)"
+      >
+        <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+        Built for Digital Heroes
+        <i class="fa-solid fa-arrow-up-right-from-square btn-heroes__ext" aria-hidden="true"></i>
+      </a>
+
+      <p class="footer-copy">
+        &copy; 2026 Noor Mohamed Halith R &nbsp;&middot;&nbsp; All rights reserved.
+      </p>
+
+    </div>
+  </footer>
+
+  <!-- ── QRCode.js loaded at end of body (FIX B6: was in <head>, render-blocking) ── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- ── App Script ── -->
+  <script src="script.js"></script>
+</body>
+</html>
